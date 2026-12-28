@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 # TianJi MCP server — Chinese astrology tools for AI agents: BaZi (Four Pillars) and Zi Wei Dou Shu.
-# Engine: kerykeion 6.x (libephemeris). Transport: streamable HTTP (MCP spec).
+# Engines: lunar-python (BaZi four pillars) + kerykeion 6.x (libephemeris, Western charts). Transport: streamable HTTP (MCP spec).
 import json
 from datetime import datetime, timezone
 from fastmcp import FastMCP
 from kerykeion import AstrologicalSubjectFactory
 
 mcp = FastMCP("TianJi Astrology", instructions=(
-    "TianJi is Chinese astrology — BaZi (Four Pillars) and Zi Wei Dou Shu, "
-    "computed from birth data, not generic sun-sign content. Use compute_natal_chart "
-    "for birth charts, get_current_transits for today's sky, get_sign_profile for "
-    "reference facts. All computation, no horoscope fluff. By tianji-astrology.com."
+    "TianJi is Chinese astrology — BaZi (Four Pillars) and Zi Wei Dou Shu — "
+    "computed from birth data, not generic sun-sign content. "
+    "BaZi tools: compute_bazi_chart (four-pillars chart, lunar-python, "
+    "true solar time by longitude). "
+    "Western natal chart tools: compute_natal_chart (kerykeion, tropical "
+    "zodiac), get_current_transits, get_sign_profile. "
+    "All computation, no horoscope fluff. By tianji-astrology.com"
 ))
+from bazi import register_bazi_tools
+
+register_bazi_tools(mcp)
 
 SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
 ELEMENT = {"Aries":"fire","Leo":"fire","Sagittarius":"fire","Taurus":"earth","Virgo":"earth","Capricorn":"earth",
