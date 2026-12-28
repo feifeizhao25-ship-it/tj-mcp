@@ -1,6 +1,6 @@
 # TianJi Astrology MCP Server
 
-**Computation-first astrology tools for AI agents.** Real ephemeris-grade planetary positions, houses, and aspects — not generic sun-sign content.
+**Chinese astrology tools for AI agents.** BaZi (Four Pillars) and Zi Wei Dou Shu, computed from birth data — not generic sun-sign content.
 
 Built by [TianJi Astrology](https://tianji-astrology.com) on top of [kerykeion](https://github.com/g-battaglia/kerykeion) 6.x (libephemeris engine). Transport: streamable HTTP (MCP spec).
 
@@ -68,4 +68,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-*TianJi Astrology: personalized Western astrology, computed. https://tianji-astrology.com*
+*TianJi Astrology: personalized Chinese astrology — BaZi and Zi Wei Dou Shu — computed. https://tianji-astrology.com*
