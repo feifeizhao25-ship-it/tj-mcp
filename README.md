@@ -2,7 +2,7 @@
 
 **Chinese astrology tools for AI agents.** BaZi (Four Pillars) and Zi Wei Dou Shu, computed from birth data — not generic sun-sign content.
 
-Built by [TianJi Astrology](https://tianji-astrology.com) on top of [kerykeion](https://github.com/g-battaglia/kerykeion) 6.x (libephemeris engine). Transport: streamable HTTP (MCP spec).
+Built by [TianJi Astrology](https://tianji-astrology.com) on top of [lunar-python](https://github.com/6tail/lunar-python) (BaZi engine) and [kerykeion](https://github.com/g-battaglia/kerykeion) 6.x (libephemeris engine). Transport: streamable HTTP (MCP spec).
 
 **Live endpoint:** `https://mcp.tianji-astrology.com/mcp`
 
@@ -17,17 +17,29 @@ Most astrology MCP servers wrap horoscope text. TianJi computes the actual chart
 
 ## Tools
 
-### `compute_natal_chart`
+### BaZi tools
+
+#### `compute_bazi_chart`
+
+Compute a BaZi (Four Pillars) chart from birth date, time, and place (city or longitude). Engine: lunar-python, sect=2 (Lichun year boundary, solar-term month boundary); true solar time correction by longitude (4 minutes per degree east of 120E; equation of time not included).
+
+
+Parameters: `year`, `month`, `day`, `hour` (default 12), `minute` (default 0), `longitude`, `city`, `gender` (optional, `"male"`/`"female"`).
+
+Returns JSON: four pillars (year/monthday/time stems and branches), day master, five-element counts, true solar time and correction minutes.
+
+### Western natal chart tools
+#### `compute_natal_chart`
 Compute a natal (birth) chart from date, time, and place.
 
 Parameters: `name`, `year`, `month`, `day`, `hour` (default 12), `minute` (default 0), `city`, `nation`, `lng`, `lat`, `tz_str`.
 
 Returns JSON: positions for Sun through Pluto (sign, degree, house, retrograde), Ascendant/MC, house cusps, and the aspect list with exact orbits.
 
-### `get_current_transits`
+#### `get_current_transits`
 Today's sky: current planetary positions for all ten bodies, with retrograde flags. No parameters.
 
-### `get_sign_profile`
+#### `get_sign_profile`
 Reference facts for a zodiac sign: element, modality, ruling planet (traditional + modern), date range. Parameter: `sign` (e.g. `"Scorpio"`).
 
 ## Usage
@@ -54,7 +66,7 @@ docker run -p 8033:8033 tj-mcp
 Or bare Python:
 
 ```bash
-pip install fastmcp kerykeion
+pip install fastmcp kerykeion "lunar-python>=1.4.8"
 python server.py
 ```
 
