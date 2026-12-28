@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# TianJi MCP server — computation-first astrology tools for AI agents.
+# TianJi MCP server — Chinese astrology tools for AI agents: BaZi (Four Pillars) and Zi Wei Dou Shu.
 # Engine: kerykeion 6.x (libephemeris). Transport: streamable HTTP (MCP spec).
 import json
 from datetime import datetime, timezone
@@ -7,10 +7,10 @@ from fastmcp import FastMCP
 from kerykeion import AstrologicalSubjectFactory
 
 mcp = FastMCP("TianJi Astrology", instructions=(
-    "TianJi computes real astrological charts (ephemeris-grade planetary positions, "
-    "houses, aspects) — not generic sun-sign content. Use compute_natal_chart for birth "
-    "charts, get_current_transits for today's sky, get_sign_profile for reference facts. "
-    "All computation, no horoscope fluff. By tianji-astrology.com."
+    "TianJi is Chinese astrology — BaZi (Four Pillars) and Zi Wei Dou Shu, "
+    "computed from birth data, not generic sun-sign content. Use compute_natal_chart "
+    "for birth charts, get_current_transits for today's sky, get_sign_profile for "
+    "reference facts. All computation, no horoscope fluff. By tianji-astrology.com."
 ))
 
 SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
