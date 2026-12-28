@@ -1,7 +1,7 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "name": "tj-mcp",
-  "description": "Computation-first astrology tools: ephemeris-grade natal charts, current transits, and sign profiles. Live remote endpoint at https://mcp.tianji-astrology.com/mcp",
+  "description": "Computation-first Chinese astrology tools: BaZi Four Pillars and Zi Wei Dou Shu, computed from birth data. Live remote endpoint at https://mcp.tianji-astrology.com/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/feifeizhao25-ship-it/tj-mcp"
